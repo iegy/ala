@@ -3,194 +3,134 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>آلة كاتبة — اكتب بالعربي على آلة كاتبة حقيقية الصوت</title>
+<title>آلة كاتبة: اكتب بالعربي على آلة كاتبة بصوتها وحبرها</title>
 <meta name="description" content="تطبيق أندرويد مجاني: آلة كاتبة بتدعم العربي بالكامل، بصوتها وورقها وحبرها. اكتب جواب وابعته لينك بيتكتب قدام اللي بيفتحه.">
+<link rel="canonical" href="https://iegy.net/ala/">
 <meta property="og:title" content="آلة كاتبة">
 <meta property="og:description" content="آلة كاتبة عربية على موبايلك، مجانًا.">
 <meta property="og:image" content="https://iegy.net/ala/assets/img/og.png">
-<meta name="theme-color" content="#2a1d15">
+<meta property="og:url" content="https://iegy.net/ala/">
+<meta name="theme-color" content="#123E3C">
 <link rel="icon" href="assets/img/icon-192.png">
 <link rel="apple-touch-icon" href="assets/img/icon.png">
-<style>
-@font-face{font-family:ui;src:url(assets/fonts/ar_markazi.woff2) format("woff2");font-display:swap}
-@font-face{font-family:type;src:url(assets/fonts/ar_naskh.woff2) format("woff2");font-display:swap}
-@font-face{font-family:ruqaa;src:url(assets/fonts/ar_ruqaa.woff2) format("woff2");font-display:swap}
-:root{--desk:#2a1d15;--desk2:#3b2a1e;--ivory:#f1e8d2;--muted:#c9b99a;--ink:#1a1714;--paper:#f1ebdd;--brass:#c9a04a;--wax:#8d1d1a}
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--desk);color:var(--ivory);font:20px/1.75 ui,serif;overflow-x:hidden}
-body{background:radial-gradient(ellipse 60% 40% at 72% 6%,rgba(246,217,160,.18),transparent 70%),repeating-linear-gradient(92deg,rgba(0,0,0,.08) 0 3px,transparent 3px 11px),var(--desk)}
-a{color:inherit}
-:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
-.wrap{width:min(1080px,92vw);margin:auto}
-header{display:flex;align-items:center;gap:12px;padding:20px 0}
-header img{width:46px;height:46px}
-header b{font-family:ruqaa;font-weight:400;font-size:26px}
-header nav{margin-inline-start:auto;display:flex;gap:20px;font-size:18px}
-header nav a{text-decoration:none;color:var(--muted)}
-
-/* hero: a sheet coming out of the machine, typed live */
-.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:30px 0 10px}
-.phone{position:relative;justify-self:center;width:min(340px,82vw);aspect-ratio:1/2;border-radius:38px;padding:10px;background:linear-gradient(160deg,#3b332c,#1a1612);box-shadow:0 40px 70px rgba(0,0,0,.55),inset 0 0 0 2px rgba(255,255,255,.08)}
-.phone video{width:100%;height:100%;object-fit:cover;border-radius:30px;display:block;background:#2a1d15}
-.phone .snd{position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);border:1px solid rgba(241,232,210,.35);background:#2a1d15;color:var(--ivory);font:inherit;font-size:16px;padding:6px 16px;border-radius:999px;cursor:pointer;white-space:nowrap}
-.phone .snd[aria-pressed=true]{background:var(--ivory);color:var(--desk)}
-.sheet .c{display:inline-block;width:.07em;height:1em;background:var(--ink);opacity:.4;vertical-align:-.1em;animation:b 1s steps(2) infinite}
-@keyframes b{50%{opacity:0}}
-h1{font-family:ruqaa;font-weight:400;font-size:clamp(54px,8vw,96px);line-height:1.1;margin:0 0 10px}
-.lede{font-size:23px;color:var(--muted);max-width:30em;margin:0 0 26px}
-.dl{display:inline-flex;align-items:center;gap:12px;background:var(--ivory);color:var(--desk);text-decoration:none;padding:13px 26px;border-radius:6px;font-size:21px}
-.dl small{font-size:15px;opacity:.7}
-.meta{font-size:16px;color:var(--muted);margin-top:12px}
-
-section{padding:70px 0 10px}
-h2{font-family:ruqaa;font-weight:400;font-size:clamp(34px,4.6vw,48px);margin:0 0 8px;line-height:1.3}
-.sub{color:var(--muted);max-width:36em;margin:0 0 30px}
-
-/* live letter demo */
-.live{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:center}
-.env{position:relative;aspect-ratio:1.55;background:linear-gradient(170deg,#c9a57a,#b48f62);border-radius:6px;box-shadow:0 22px 40px rgba(0,0,0,.45)}
-.env::before{content:"";position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 58%);background:linear-gradient(180deg,#d4b287,#bb9667);border-radius:6px 6px 0 0}
-.env .w{position:absolute;left:50%;top:40%;width:21%;aspect-ratio:1;transform:translate(-50%,-50%);background:url(assets/img/seal.webp) center/contain no-repeat}
-.env .to{position:absolute;inset:auto 0 9% 0;text-align:center;font-family:ruqaa;font-size:clamp(24px,3.4vw,36px);color:#3a2614}
-.steps{list-style:none;margin:0;padding:0;counter-reset:s}
-.steps li{counter-increment:s;padding:0 0 18px 0;display:grid;grid-template-columns:42px 1fr;gap:10px}
-.steps li::before{content:counter(s,arabic-indic);font-family:ruqaa;font-size:30px;color:var(--brass);line-height:1.3}
-.steps b{font-weight:600;display:block;color:var(--ivory)}
-.steps span{color:var(--muted)}
-.try{display:inline-block;margin-top:6px;border-bottom:1px solid var(--brass);text-decoration:none;color:var(--ivory)}
-
-/* papers */
-.papers{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:16px}
-.papers figure{margin:0}
-.papers .p{aspect-ratio:1/1.414;background-size:cover;background-position:top;box-shadow:0 10px 18px rgba(0,0,0,.35)}
-.papers figcaption{text-align:center;font-size:17px;color:var(--muted);margin-top:6px}
-.strip{width:100%;height:auto;margin:34px 0 0;display:block}
-
-.list{columns:2;column-gap:48px;max-width:960px}
-.list p{break-inside:avoid;margin:0 0 18px}
-.list b{color:var(--ivory);font-weight:600}
-.list p{color:var(--muted)}
-
-.end{text-align:center;padding:90px 0 60px}
-
-.apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:22px}
-.app{text-decoration:none;display:flex;flex-direction:column;gap:2px}
-.app img{width:100%;aspect-ratio:1.6;object-fit:cover;border-radius:6px;box-shadow:0 10px 20px rgba(0,0,0,.35);margin-bottom:8px}
-.app b{font-weight:600;font-size:21px}
-.app span{color:var(--muted);font-size:17px;line-height:1.5}
-.app:hover b{text-decoration:underline;text-decoration-color:var(--brass)}
-footer{border-top:1px solid rgba(241,232,210,.12);padding:22px 0 40px;color:var(--muted);font-size:16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
-@media (max-width:820px){
-  .hero,.live{grid-template-columns:1fr}
-  .hero .phone{order:2;margin:10px auto 30px}
-  .list{columns:1}
-  header nav{display:none}
-}
-@media (prefers-reduced-motion:reduce){.sheet .c{animation:none}}
-</style>
+<link rel="preload" href="assets/fonts/ar_rakkas.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ar_naskh.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 <div class="wrap">
   <header>
-    <img src="assets/img/icon.png" alt="">
-    <b>آلة كاتبة</b>
-    <nav><a href="#live">الجواب الحي</a><a href="#papers">الورق والحبر</a><a href="#all">كل المميزات</a></nav>
+    <span class="brand">آلة كاتبة</span>
+    <nav aria-label="أقسام الصفحة">
+      <a class="opt" href="#letter">الجواب الحي</a>
+      <a class="opt" href="#paper">الورق والحبر</a>
+      <a class="opt" href="#inside">اللي جوه</a>
+      <a class="get" href="#get">نزّلها</a>
+    </nav>
   </header>
-
   <div class="hero">
-    <div>
-      <h1>آلة كاتبة</h1>
-      <p class="lede">اكتب بالعربي على آلة كاتبة بجد: صوت المفاتيح، رنة الجرس آخر السطر، الحبر اللي بيبهت، والورق اللي بيلف على الأسطوانة.</p>
-      <a class="dl" id="dl" href="https://github.com/iegy/ala/releases/latest">نزّل التطبيق <small>أندرويد · مجاني</small></a>
-      <div class="meta" id="ver">أندرويد ٨ أو أحدث. من غير إعلانات ومن غير حساب.</div>
+    <h1><span class="w1">آلة</span> <span class="w2">كاتبة</span></h1>
+    <p class="s1">آلة عربية على موبايلك، بصوت المفاتيح ورنة الجرس وحبر بيبهت. جرّبها هنا، اللي قدامك دي شغّالة.</p>
+    <div class="s2">
+      <a class="btn dl" href="https://github.com/iegy/ala/releases/latest">نزّل التطبيق مجانًا</a>
+      <span class="meta">أندرويد ٨ أو أحدث، وقريبًا على جوجل بلاي</span>
     </div>
-    <div class="phone">
-      <video id="promo" src="assets/video/promo.mp4" poster="assets/video/poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="التطبيق وهو بيكتب جواب"></video>
-      <button class="snd" id="snd" type="button" aria-pressed="false">🔈 اسمع الآلة</button>
+    <div class="page">
+      <div class="typed" aria-hidden="true"><span id="typed">أهلًا بيك.
+دي ورقة بجد، والآلة دي شغّالة.
+اضغط أي حرف وجرّب.</span><i class="caret"></i></div>
+      <textarea id="input" aria-label="اكتب على الآلة" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="400"></textarea>
     </div>
   </div>
+</div>
 
-  <section id="live">
-    <div class="live">
-      <div class="env" aria-hidden="true"><div class="w"></div><div class="to">إلى ماما</div></div>
-      <div>
-        <h2>الجواب الحي</h2>
-        <p class="sub">ابعت لحد لينك، ولما يفتحه يلاقي ظرف بختم شمع. يكسر الختم، والجواب يتكتب قدامه حرف حرف بصوت الآلة.</p>
-        <ol class="steps">
-          <li><div><b>اكتب على الآلة أو الصق نص</b><span>اللي مسحته وانت بتكتب مش بيتبعت خالص.</span></div></li>
-          <li><div><b>اختار الإيقاع</b><span>إيقاعك الحقيقي بوقفاتك، أو هادي، أو سريع، أو آلة قديمة.</span></div></li>
-          <li><div><b>اقفله بكلمة سر لو حابب</b><span>الجواب كله جوه اللينك ومتشفّر، مش متخزن على أي سيرفر.</span></div></li>
-        </ol>
-        <a class="try" id="demo" href="letter/#p.fVXLbtNAFP2VaNiOotjO07su2LEru1Ah150kI5JxNHapoKqECG15SfAJCISAKCW0BaH-if033DueO82DeuGx75k7554zLx-zpyz0OEszFh6zaTQVmoVsEqnDNNZymjHOpHoCUCqmMiojH0ItDspgN3s2FgAcJVoRooUaZiPDO0hUtoOU0URqyUrgQZQh41TEMho_FmOZCduzK58DWdAEQdMolmoIJPUWB0F6KBUMUomeRGPIhnLRRKjMYArHH0gt4kwmmBYdZglDV0mM4hMtYbgZNxgnR8YjOjjhDCr0Wf4devJraIpTaGoYfcPolWvOt_D8EpsLGlScVWW8pbRHipr8Bpsr6jVf-ZzCGhU1vPkSm_c0tJhRbql8Xnyg4l-dYlNyVnxcJct_kcANpQv8ek2YYa2RxpLuDUGf3aAfRD1zA281uc6XpP92EkynsVNbq1tWMhl_af5qboIcZCg3DFyRi1IHftVXs_LfTt6lY5y7eaEp2VjKa5L3v5ILJ_Zm1bCxX7wgwi_YmFX5RAkLqlHOyHnxjohJ8kN4RvAIG-POxdMztHhmccrRK7mYl9rvAxsP7LOaqyxP3e0q58Wo_Lnu9s_2wTh1i7dcW9QVNnc8IGUPNYT9oME93mxwfw_1hf029wAJuNfhvsf9Fve7PPB50OY9giG5SXDLwm2COzzwLOwTHBDc5F0Lez2CGxb2uNciuG3hDsFd7vsEBxZuEgwaexZuEOwR7PM2wXc78qocdasctSoc-VWOelWO2lWOggpHa2u3ZalTZal5hyXYFzHsiwa8UwGXdgg7qG52Ugr7hcVapDHe_BBDHrvn3Q92Ol0M8a4fJBJPC9z_IR6tM7M3BzqZGJ78Ap6lOQX4CzC_hFQh7UTEeJr2xRgr7sMfY5Sxk38">افتح جواب تجريبي</a>
+<div class="machine">
+  <div class="platen" aria-hidden="true"><i></i><i></i></div>
+  <div class="shell">
+    <div class="basket" aria-hidden="true"><span></span></div>
+    <div class="keys" id="keys" dir="ltr">
+      <div class="keyrow">
+        <button type="button" class="key wide back" data-k="back">امسح</button>
+        <button type="button" class="key wide space" data-k=" ">مسافة</button>
+        <button type="button" class="key wide enter" data-k="&#10;">سطر جديد</button>
       </div>
     </div>
-  </section>
-
-  <section id="papers">
-    <h2>ورق وحبر وكبسولات</h2>
-    <p class="sub">ورق مخطوطة بإطار مذهّب، بردي، رَق، بريد جوي، ورق ليلي بحبر عاجي. وكبسولة الحروف بتتلبس نقوش من الخيامية والمشربية والصدف والزليج.</p>
-    <div class="papers">
-      <figure><div class="p" style="background-image:url(assets/papers/manuscript_original.webp)"></div><figcaption>مخطوطة</figcaption></figure>
-      <figure><div class="p" style="background-image:url(assets/papers/papyrus_original.webp)"></div><figcaption>بردي</figcaption></figure>
-      <figure><div class="p" style="background-image:url(assets/papers/parchment_original.webp)"></div><figcaption>رَق</figcaption></figure>
-      <figure><div class="p" style="background-image:url(assets/papers/airmail_original.webp)"></div><figcaption>بريد جوي</figcaption></figure>
-      <figure><div class="p" style="background-image:url(assets/papers/oldcity_original.webp)"></div><figcaption>مدينة قديمة</figcaption></figure>
-      <figure><div class="p" style="background-image:url(assets/papers/night_original.webp)"></div><figcaption>ليلي</figcaption></figure>
-    </div>
-    <img class="strip" src="assets/img/capsules_strip.webp" alt="كبسولات حروف بنقوش مختلفة" loading="lazy">
-  </section>
-
-  <section id="all">
-    <h2>اللي جوه التطبيق</h2>
-    <div class="list">
-      <p><b>عربي من أول حرف.</b> ٢٣ خط عربي بينهم النسخ والرقعة والكوفي القاهري، والحروف بتتشبك صح حتى في «الله» و«لا».</p>
-      <p><b>صوت آلة حقيقي.</b> ميكانيكي أو كهربائي أو هادي، مع رنة الجرس آخر السطر وصوت رجوع العربة.</p>
-      <p><b>الغلطة تفضل غلطة.</b> امسح، أو اشطب بـ X زي الآلة القديمة، والشريط الأحمر للكلام المهم.</p>
-      <p><b>علّاقات إسلامية.</b> فانوس، مسبحة، هلال، مصحف، ما شاء الله، دلّة، متعلّقة على قضيب الآلة.</p>
-      <p><b>ختم باسمك.</b> شمع أو حبر أو مذهّب، بعشر نقوش وأي لون تختاره. وبسملة أو التاريخ الهجري والميلادي بضغطة.</p>
-      <p><b>قوالب وكروت.</b> طلب إجازة، استقالة، شكوى، تفويض، وكروت رمضان والعيد والفرح والمولود. وتقدر تعمل قوالبك وافتتاحياتك.</p>
-      <p><b>الآلة تكتب لوحدها.</b> الصق أي نص وسيبها تكتبه قدامك بالسرعة اللي تختارها.</p>
-      <p><b>نور الأباجورة.</b> اكتب بالليل تحت لمبة دافية بتتحكم في زاويتها ومداها.</p>
-      <p><b>PDF وصورة وطباعة.</b> صدّر الجواب بالورق والحبر زي ما شايفه بالظبط، أو صورة بمقاس البوست والستوري، أو اطبعه هو والظرف.</p>
-      <p><b>يومياتي.</b> سؤال جديد كل يوم، وتقويم بالأيام اللي كتبت فيها، وقفل بالبصمة.</p>
-      <p><b>جواب للمستقبل.</b> اختمه لحد يوم تختاره، ويوصلك إشعار لما يتفتح.</p>
-      <p><b>مخطوطاتي.</b> اكتب كتاب فصل فصل بهدف كلمات يومي ومؤقت تركيز، وصدّره PDF أو EPUB أو Word.</p>
-      <p><b>اتعلم الكتابة العربي.</b> دروس باللمس صف صف، واختبارات سرعة، وشهادة بتكتبها الآلة.</p>
-    </div>
-  </section>
-
-  <section id="apps">
-    <h2>من نفس الإيد</h2>
-    <p class="sub">تطبيقات تانية مجانية، من غير إعلانات ومن غير حسابات.</p>
-    <div class="apps">
-      <a class="app" href="https://iegy.net/work-hisn.html"><img src="assets/apps/hisn.webp" alt="" loading="lazy"><b>حصن</b><span>متصفح عربي يحجب الإعلانات والمتتبعات، لأندرويد وويندوز</span></a>
-      <a class="app" href="https://iegy.net/work-jisr.html"><img src="assets/apps/jisr.webp" alt="" loading="lazy"><b>جسر</b><span>انقل الملفات بين الأجهزة القريبة من غير إنترنت</span></a>
-      <a class="app" href="https://iegy.net/work-cassette.html"><img src="assets/apps/cassette.webp" alt="" loading="lazy"><b>كاسيت</b><span>مشغّل صوت وفيديو بشكل الكاسيت وشريط الـ VHS</span></a>
-      <a class="app" href="https://iegy.net/work-rafiqi-android.html"><img src="assets/apps/rafiqi.webp" alt="" loading="lazy"><b>رفيقي</b><span>القرآن والتفاسير والأذكار والصلاة والقبلة</span></a>
-      <a class="app" href="https://iegy.net/work-rifq.html"><img src="assets/apps/rifq.webp" alt="" loading="lazy"><b>رِفق</b><span>دعم نفسي بالعربي، من غير إنترنت خالص</span></a>
-      <a class="app" href="https://iegy.net/work-screenmo.html"><img src="assets/apps/screenmo.webp" alt="" loading="lazy"><b>سكرين مو</b><span>تصوير وتسجيل الشاشة على ويندوز بالعربي</span></a>
-    </div>
-  </section>
-
-  <div class="end">
-    <h2>الحروف مستنياك</h2>
-    <p class="sub" style="margin:0 auto 26px">مجاني، ومن غير إعلانات.</p>
-    <a class="dl" href="https://github.com/iegy/ala/releases/latest">نزّل آلة كاتبة <small>أندرويد</small></a>
   </div>
-
-  <footer><span>آلة كاتبة · iegy.net</span><a href="https://iegy.net">iegy.net</a></footer>
 </div>
-<script>
-// the real app typing; sound on demand (browsers only autoplay muted)
-const v=document.getElementById("promo"),snd=document.getElementById("snd");
-snd.onclick=()=>{v.muted=!v.muted;if(!v.muted){v.currentTime=0;v.play()}snd.setAttribute("aria-pressed",!v.muted);snd.textContent=v.muted?"🔈 اسمع الآلة":"🔊 الصوت شغّال"};
-if(matchMedia("(prefers-reduced-motion: reduce)").matches){v.removeAttribute("autoplay");v.pause()}
-// latest version from GitHub (best effort)
-fetch("https://api.github.com/repos/iegy/ala/releases/latest").then(r=>r.ok?r.json():null).then(j=>{
-  if(!j)return;const a=(j.assets||[]).find(x=>x.name.endsWith(".apk"));
-  if(a)document.querySelectorAll(".dl").forEach(d=>d.href=a.browser_download_url);
-  document.getElementById("ver").textContent=`الإصدار ${j.tag_name.replace(/^v/,"")} · أندرويد ٨ أو أحدث. من غير إعلانات ومن غير حساب.`;
-}).catch(()=>{});
-</script>
+
+<main>
+<section id="letter">
+  <div class="in two">
+    <div>
+      <h2>جواب بيتكتب قدام صاحبه</h2>
+      <p>ابعت لينك على الواتساب. اللي يفتحه يلاقي ظرف بختم شمع، يكسره، والجواب يتكتب حرف حرف بنفس إيقاعك وانت بتكتبه.</p>
+      <p>الجواب كله جوه اللينك نفسه، مش متخزّن على أي سيرفر. وتقدر تقفله بكلمة سر.</p>
+      <p><a class="line" href="letter/#p.fVXLbtNAFP2VaNiOotjO07su2LEru1Ah150kI5JxNHapoKqECG15SfAJCISAKCW0BaH-if033DueO82DeuGx75k7554zLx-zpyz0OEszFh6zaTQVmoVsEqnDNNZymjHOpHoCUCqmMiojH0ItDspgN3s2FgAcJVoRooUaZiPDO0hUtoOU0URqyUrgQZQh41TEMho_FmOZCduzK58DWdAEQdMolmoIJPUWB0F6KBUMUomeRGPIhnLRRKjMYArHH0gt4kwmmBYdZglDV0mM4hMtYbgZNxgnR8YjOjjhDCr0Wf4devJraIpTaGoYfcPolWvOt_D8EpsLGlScVWW8pbRHipr8Bpsr6jVf-ZzCGhU1vPkSm_c0tJhRbql8Xnyg4l-dYlNyVnxcJct_kcANpQv8ek2YYa2RxpLuDUGf3aAfRD1zA281uc6XpP92EkynsVNbq1tWMhl_af5qboIcZCg3DFyRi1IHftVXs_LfTt6lY5y7eaEp2VjKa5L3v5ILJ_Zm1bCxX7wgwi_YmFX5RAkLqlHOyHnxjohJ8kN4RvAIG-POxdMztHhmccrRK7mYl9rvAxsP7LOaqyxP3e0q58Wo_Lnu9s_2wTh1i7dcW9QVNnc8IGUPNYT9oME93mxwfw_1hf029wAJuNfhvsf9Fve7PPB50OY9giG5SXDLwm2COzzwLOwTHBDc5F0Lez2CGxb2uNciuG3hDsFd7vsEBxZuEgwaexZuEOwR7PM2wXc78qocdasctSoc-VWOelWO2lWOggpHa2u3ZalTZal5hyXYFzHsiwa8UwGXdgg7qG52Ugr7hcVapDHe_BBDHrvn3Q92Ol0M8a4fJBJPC9z_IR6tM7M3BzqZGJ78Ap6lOQX4CzC_hFQh7UTEeJr2xRgr7sMfY5Sxk38">افتح جواب حقيقي زي اللي بيوصل</a></p>
+    </div>
+    <div class="env">
+      <div id="closed">
+        <button type="button" id="open" aria-label="اكسر الختم وافتح الجواب">
+          <svg viewBox="0 0 300 200" aria-hidden="true"><path d="M0 200 L118 92 M300 200 L182 92" stroke="#D8CDB2" stroke-width="1.5"/><path d="M4 0 H296 Q300 0 296 5 L160 112 Q150 119 140 112 L4 5 Q0 0 4 0Z" fill="#EBE1C8" stroke="#D3C6A6"/><path d="M150 76c8-2 12 3 18 6s13 4 14 12-3 12-3 19 1 14-7 17-13 1-20 4-15 2-19-5-9-9-9-17 5-12 7-19 9-15 19-17z" fill="#9E201B"/><circle cx="151" cy="104" r="18" fill="none" stroke="#6E120F" stroke-width="2.5"/><rect x="143" y="96" width="16" height="16" fill="#C8463D"/><rect x="143" y="96" width="16" height="16" fill="#C8463D" transform="rotate(45 151 104)"/><circle cx="151" cy="104" r="4.5" fill="#9E201B"/></svg>
+          <span>إلى هند</span>
+        </button>
+        <b>اضغط على الختم عشان تفتحه</b>
+      </div>
+      <div id="opened" hidden>
+        <div id="ltext" aria-live="off"></div>
+        <button type="button" id="close">اقفل الظرف تاني</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="paper">
+  <div class="in two">
+    <div class="sheetbox"><div id="sheet"><p>يا صديقي،
+الورقة دي بتاعتك.
+غيّر لونها وحبرها وخطها،
+وشوف الكلام نفسه بيبقى حاجة تانية.</p></div></div>
+    <div>
+      <h2>اختار ورقتك</h2>
+      <h3>الورق</h3><div class="chips" id="papers" role="group" aria-label="الورق"></div>
+      <h3>الحبر</h3><div class="chips" id="inks" role="group" aria-label="الحبر"></div>
+      <h3>الخط</h3><div class="chips" id="fonts" role="group" aria-label="الخط"></div>
+    </div>
+  </div>
+</section>
+
+<section id="inside">
+  <div class="in">
+    <h2>مكتب كامل في جيبك</h2>
+    <div class="cols">
+      <div><h3>للجوابات</h3>
+        <p>ختم باسمك، شمع أو حبر أو مذهّب، بأي لون أو بصورة من عندك.</p>
+        <p>فيديو للجواب وهو بيتكتب بصوته، جاهز للستوري.</p>
+        <p>قوالب للطلبات والكروت، وطباعة الورقة وظرفها.</p></div>
+      <div><h3>للكتّاب</h3>
+        <p>كتابك فصل فصل، بهدف كلمات كل يوم ومؤقت تركيز بجرس.</p>
+        <p>تصدير PDF وEPUB وWord.</p>
+        <p>دروس كتابة عربي باللمس، صف صف، بشهادة في الآخر.</p></div>
+      <div><h3>ليك لوحدك</h3>
+        <p>يوميات بسؤال جديد كل يوم، مقفولة بكلمة سر أو بالبصمة.</p>
+        <p>جواب لنفسك، يتختم وما يتفتحش غير يوم ما تحدده.</p>
+        <p>من غير حساب، ومن غير إعلانات، والتطبيق نفسه مالوش إذن إنترنت.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="get">
+  <div class="in end">
+    <h2>الحروف مستنياك</h2>
+    <div class="acts"><a class="btn dl" href="https://github.com/iegy/ala/releases/latest">نزّل ملف التطبيق</a><span class="soon">قريبًا على جوجل بلاي</span></div>
+  </div>
+</section>
+</main>
+
+<footer><div class="in">
+  <span>من نفس الإيد:</span>
+  <a href="https://iegy.net/work-hisn.html">حصن</a><a href="https://iegy.net/work-jisr.html">جسر</a><a href="https://iegy.net/work-cassette.html">كاسيت</a><a href="https://iegy.net/work-rafiqi-android.html">رفيقي</a><a href="https://iegy.net/work-rifq.html">رِفق</a><a href="https://iegy.net/work-screenmo.html">سكرين مو</a>
+  <span class="last"><a href="privacy/">سياسة الخصوصية</a><a href="https://iegy.net">iegy.net</a></span>
+</div></footer>
+<script src="assets/site.js"></script>
 </body>
 </html>

@@ -1,0 +1,71 @@
+"use strict";
+const $=id=>document.getElementById(id),calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---- the app's own sounds, loaded on the first key ---- */
+let ac=null;const buf={};
+function play(n,vol=.8){
+  try{
+    if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();
+      ["mech_0","mech_1","mech_2","mech_3","space_mech","carriage_slide","bell_bright","paper_fold","stamp"].forEach(x=>
+        fetch(`assets/sounds/${x}.mp3`).then(r=>r.arrayBuffer()).then(b=>ac.decodeAudioData(b)).then(b=>{buf[x]=b;if(x===n)play(n,vol)}).catch(()=>{}))}
+    if(ac.state==="suspended")ac.resume();
+    if(!buf[n])return;
+    const s=ac.createBufferSource(),g=ac.createGain();s.buffer=buf[n];s.playbackRate.value=.96+Math.random()*.08;g.gain.value=vol;s.connect(g).connect(ac.destination);s.start();
+  }catch(e){}
+}
+const key=c=>c==="\n"?(play("carriage_slide",.7),play("bell_bright",.35)):c===" "?play("space_mech",.7):play(`mech_${Math.random()*4|0}`);
+
+/* ---- the typewriter ---- */
+const typed=$("typed"),input=$("input"),HELLO=typed.textContent;let touched=false,auto=null;
+const show=t=>{typed.textContent=t};
+const stop=()=>{clearInterval(auto);auto=null};
+function begin(){if(!touched){touched=true;stop();input.value="";show("")}}
+function put(c){begin();if(c==="back"){play("space_mech",.6);input.value=[...input.value].slice(0,-1).join("")}else{key(c);input.value=(input.value+c).slice(-400)}show(input.value)}
+const keys=$("keys"),last=keys.firstElementChild;
+["ض ص ث ق ف غ ع ه خ ح ج د","ش س ي ب ل ا ت ن م ك ط","ئ ء ؤ ر لا ى ة و ز ظ ذ"].forEach(r=>{
+  const d=document.createElement("div");d.className="keyrow";
+  r.split(" ").forEach(c=>{const b=document.createElement("button");b.type="button";b.className="key";b.dataset.k=c;b.textContent=c;d.append(b)});
+  keys.insertBefore(d,last)});
+keys.addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(b)put(b.dataset.k)});
+input.addEventListener("focus",begin);
+input.addEventListener("input",e=>{
+  const v=input.value,c=e.data||(e.inputType==="insertLineBreak"?"\n":""),del=(e.inputType||"").startsWith("delete");
+  if(del)play("space_mech",.6);else key(c.slice(-1)||"x");
+  show(v);
+  const k=[...keys.querySelectorAll("[data-k]")].find(b=>b.dataset.k===(del?"back":c.slice(-1)));
+  if(k){k.classList.add("down");setTimeout(()=>k.classList.remove("down"),110)}
+});
+if(!calm){let i=0;show("");auto=setInterval(()=>{show(HELLO.slice(0,++i));if(i>=HELLO.length)stop()},85)}
+
+/* ---- the envelope ---- */
+const LETTER="يا هند،\nفاكرة لما قلتيلي محدش بقى بيكتب جوابات؟\nأنا قعدت النهارده وكتبتلك واحد.\nكل حرف فيه اتخبط على حدة.\n\nمستني ردك.";let lt=null;
+$("open").onclick=()=>{
+  play("stamp",.7);$("closed").hidden=true;$("opened").hidden=false;$("close").focus({preventScroll:true});
+  const t=$("ltext");clearInterval(lt);
+  if(calm){t.textContent=LETTER;return}
+  let n=0;t.textContent="";lt=setInterval(()=>{const c=LETTER[n++];t.textContent=LETTER.slice(0,n);key(c);if(n>=LETTER.length)clearInterval(lt)},95)};
+$("close").onclick=()=>{clearInterval(lt);play("paper_fold",.7);$("opened").hidden=true;$("closed").hidden=false;$("open").focus({preventScroll:true})};
+
+/* ---- paper, ink, font ---- */
+const tex=n=>`url(assets/papers/${n}_original.webp)`;
+const PAPERS=[["كريمي","#F1EBDD",tex("cream")],["مخطوطة","#F4E8CC",tex("manuscript")],["بردي","#E3CF9E",tex("papyrus")],["مسطّر","#FCFAF3","repeating-linear-gradient(180deg,transparent 0 48px,#B9CCDF 48px 49.5px)"],["بريد جوي","#EEF3F7",tex("airmail")],["ليلي","#1C2333",tex("night")]];
+const INKS=[["أسود","#1D1A16"],["أزرق","#1E3A78"],["أحمر","#A3201C"],["سيبيا","#5B3A1E"],["أخضر","#2C5330"]];
+const FONTS=[["نسخ","naskh"],["رقعة","ruqaa"],["أميري","amiri"],["كوفي","kufi"]];
+const pick={papers:1,inks:3,fonts:0},sheet=$("sheet");
+function paint(){
+  const p=PAPERS[pick.papers],lined=pick.papers===3;
+  sheet.style.backgroundColor=p[1];sheet.style.backgroundImage=p[2];sheet.style.backgroundSize=lined?"auto":"100% auto";
+  sheet.style.color=pick.papers===5?"#F1E8D2":INKS[pick.inks][1];
+  sheet.style.fontFamily=`${FONTS[pick.fonts][1]},naskh,serif`;
+  for(const g in pick)[...$(g).children].forEach((b,i)=>b.setAttribute("aria-pressed",i===pick[g]));
+}
+for(const [g,list] of [["papers",PAPERS],["inks",INKS],["fonts",FONTS]])list.forEach((x,i)=>{
+  const b=document.createElement("button");b.type="button";
+  if(g==="inks"){const d=document.createElement("i");d.style.background=x[1];b.append(d)}
+  b.append(x[0]);b.onclick=()=>{pick[g]=i;play("mech_1",.6);paint()};$(g).append(b)});
+paint();
+
+/* ---- direct link to the newest APK ---- */
+fetch("https://api.github.com/repos/iegy/ala/releases/latest").then(r=>r.ok?r.json():null).then(j=>{
+  const a=j&&(j.assets||[]).find(x=>x.name.endsWith(".apk"));
+  if(a)document.querySelectorAll(".dl").forEach(d=>d.href=a.browser_download_url)}).catch(()=>{});
