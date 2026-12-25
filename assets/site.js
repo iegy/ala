@@ -18,9 +18,10 @@ const key=c=>c==="\n"?(play("carriage_slide",.7),play("bell_bright",.35)):c===" 
 /* ---- the typewriter ---- */
 const typed=$("typed"),input=$("input"),HELLO=typed.textContent;let touched=false,auto=null;
 const show=t=>{typed.textContent=t};
+const bf=$("bf"),flap=()=>{bf.classList.remove("flap");void bf.offsetWidth;bf.classList.add("flap")};
 const stop=()=>{clearInterval(auto);auto=null};
 function begin(){if(!touched){touched=true;stop();input.value="";show("")}}
-function put(c){begin();if(c==="back"){play("space_mech",.6);input.value=[...input.value].slice(0,-1).join("")}else{key(c);input.value=(input.value+c).slice(-400)}show(input.value)}
+function put(c){begin();if(c==="\n"||c===" ")flap();if(c==="back"){play("space_mech",.6);input.value=[...input.value].slice(0,-1).join("")}else{key(c);input.value=(input.value+c).slice(-400)}show(input.value)}
 const keys=$("keys"),last=keys.firstElementChild;
 ["ض ص ث ق ف غ ع ه خ ح ج د","ش س ي ب ل ا ت ن م ك ط","ئ ء ؤ ر لا ى ة و ز ظ ذ"].forEach(r=>{
   const d=document.createElement("div");d.className="keyrow";
@@ -31,6 +32,7 @@ input.addEventListener("focus",begin);
 input.addEventListener("input",e=>{
   const v=input.value,c=e.data||(e.inputType==="insertLineBreak"?"\n":""),del=(e.inputType||"").startsWith("delete");
   if(del)play("space_mech",.6);else key(c.slice(-1)||"x");
+  if(c==="\n"||c===" ")flap();
   show(v);
   const k=[...keys.querySelectorAll("[data-k]")].find(b=>b.dataset.k===(del?"back":c.slice(-1)));
   if(k){k.classList.add("down");setTimeout(()=>k.classList.remove("down"),110)}
