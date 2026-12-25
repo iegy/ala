@@ -68,8 +68,8 @@ for(const [g,list] of [["papers",PAPERS],["inks",INKS],["fonts",FONTS]])list.for
 paint();
 
 /* ---- the desk: capsule, charm, desk top ---- */
-const CAPS="khayamiya:خيامية|mashrabiya:مشربية|sadaf:صدف|fanoos:فانوس|kufic:كوفي مربع|lotus:لوتس فرعوني|mamluk:نحاس مملوكي|tatreez:تطريز فلاحي|sadu:سدو|zellige:زليج|piercedbrass:نحاس مخرّم|damascene:دمشقي مكفّت|tazhib:تذهيب|iznik:إزنيق|ebru:إبرو|khatam:خاتم كاري|minakari:ميناكاري|arabesque:أرابيسك|bluewhite:أزرق وأبيض|makie:ماكي-إي|meenakari:مينا هندي|azulejo:أزوليجو|jade:يشم باهت|classic:عاجي كلاسيك|leather:جلد سرج|walnut:خشب جوز|marble:رخام|rosegold:ذهب وردي|seaglass:زجاج البحر|olive:زيتوني ميداني|graphite:جرافيت|volcanic:صخر بركاني|voxel:فوكسل";
-const CHARMS="lantern:فانوس رمضان|mashallah:ما شاء الله|crescent:هلال ونجمة|misbaha:سبحة|khatam:نجمة ثمانية|mosque:قبة ومئذنة|dallah:دلّة قهوة|attar:قارورة مسك";
+const CAPS="khayamiya:خيامية|mashrabiya:مشربية|sadaf:صدف|fanoos:فانوس|kufic:كوفي مربع|lotus:لوتس فرعوني|mamluk:نحاس مملوكي|tatreez:تطريز فلاحي|sadu:سدو|zellige:زليج|piercedbrass:نحاس مخرّم|damascene:دمشقي مكفّت|tazhib:تذهيب|iznik:إزنيق|ebru:إبرو|khatam:خاتم كاري|minakari:ميناكاري|arabesque:أرابيسك|bluewhite:أزرق وأبيض|makie:ماكي-إي|meenakari:مينا هندي|azulejo:أزوليجو|jade:يشم باهت|classic:عاجي كلاسيك|leather:جلد سرج|walnut:خشب جوز|marble:رخام|rosegold:ذهب وردي|seaglass:زجاج البحر|olive:زيتوني ميداني|graphite:جرافيت|volcanic:صخر بركاني|voxel:فوكسل|ramadan:رمضان كريم|eid:عيد سعيد|kintsugi:كينتسوغي|khokhloma:خوخلوما|talavera:تالافيرا|millefiori:ميلّيفيوري|artnouveau:آرت نوفو|tartan:ترتان|kente:كنتي|shamnessim:شم النسيم|newyear:ليلة السنة";
+const CHARMS="lantern:فانوس رمضان|mashallah:ما شاء الله|crescent:هلال ونجمة|misbaha:سبحة|khatam:نجمة ثمانية|mosque:قبة ومئذنة|dallah:دلّة قهوة|attar:قارورة مسك|mushaf:مصحف صغير";
 const DESKS="walnut:خشب جوز|oak:خشب فاتح|zellige:زليج|rug:سجادة|marble:رخام|leather:جلد|felt:لبّاد أخضر";
 const again=(el,c)=>{el.classList.remove(c);void el.offsetWidth;el.classList.add(c)};
 const swing=()=>again($("hang"),"swing");
