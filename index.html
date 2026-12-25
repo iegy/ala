@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="assets/img/icon.png">
 <link rel="preload" href="assets/fonts/ar_rakkas.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/ar_naskh.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=3">
+<link rel="stylesheet" href="assets/site.css?v=4">
 </head>
 <body>
 <div class="wrap">
@@ -24,6 +24,7 @@
     <nav aria-label="أقسام الصفحة">
       <a class="opt" href="#letter">الجواب الحي</a>
       <a class="opt" href="#paper">الورق والحبر</a>
+      <a class="opt" href="#desk">المكتب</a>
       <a class="opt" href="#inside">اللي جوه</a>
       <a class="get" href="#get">نزّلها</a>
     </nav>
@@ -71,7 +72,7 @@
       <img class="bf bf2" src="assets/art/butterfly_1.webp" alt="" width="360" height="275" loading="lazy">
       <div id="closed">
         <button type="button" id="open" aria-label="اكسر الختم وافتح الجواب">
-          <svg viewBox="0 0 300 200" aria-hidden="true"><path d="M0 200 L118 92 M300 200 L182 92" stroke="#D8CDB2" stroke-width="1.5"/><path d="M4 0 H296 Q300 0 296 5 L160 112 Q150 119 140 112 L4 5 Q0 0 4 0Z" fill="#EBE1C8" stroke="#D3C6A6"/><path d="M150 76c8-2 12 3 18 6s13 4 14 12-3 12-3 19 1 14-7 17-13 1-20 4-15 2-19-5-9-9-9-17 5-12 7-19 9-15 19-17z" fill="#9E201B"/><circle cx="151" cy="104" r="18" fill="none" stroke="#6E120F" stroke-width="2.5"/><rect x="143" y="96" width="16" height="16" fill="#C8463D"/><rect x="143" y="96" width="16" height="16" fill="#C8463D" transform="rotate(45 151 104)"/><circle cx="151" cy="104" r="4.5" fill="#9E201B"/></svg>
+          <svg viewBox="0 0 300 200" aria-hidden="true"><path d="M0 200 L118 92 M300 200 L182 92" stroke="#D8CDB2" stroke-width="1.5"/><path d="M4 0 H296 Q300 0 296 5 L160 112 Q150 119 140 112 L4 5 Q0 0 4 0Z" fill="#EBE1C8" stroke="#D3C6A6"/><image href="assets/img/seal.webp?v=4" x="114" y="68" width="74" height="74"/></svg>
           <span>إلى هند</span>
         </button>
         <b>اضغط على الختم عشان تفتحه</b>
@@ -96,6 +97,22 @@
       <h3>الحبر</h3><div class="chips" id="inks" role="group" aria-label="الحبر"></div>
       <h3>الخط</h3><div class="chips" id="fonts" role="group" aria-label="الخط"></div>
     </div>
+  </div>
+</section>
+
+<section id="desk">
+  <div class="in"><h2>رتّب مكتبك</h2>
+    <p>الكبسولة اللي بتكتب، والميدالية المتعلّقة جنبها، والمكتب اللي تحتهم. نقّي من كل صف واتفرّج.</p></div>
+  <div class="stage" id="stage">
+    <i class="ring"></i><div class="rail"></div>
+    <div class="hang" id="hang"><img id="charm" src="assets/desk/charm_lantern.webp" width="420" height="560" alt="" loading="lazy"></div>
+    <i class="ring front"></i>
+    <img class="cap" id="cap" src="assets/desk/cap_khayamiya.webp" width="560" height="330" alt="" loading="lazy">
+  </div>
+  <div class="in picks">
+    <h3>الكبسولة <b id="capname" aria-live="polite"></b></h3><div class="shelf" id="caps" role="group" aria-label="الكبسولة" tabindex="-1"></div>
+    <h3>الميدالية <b id="charmname" aria-live="polite"></b></h3><div class="shelf" id="charms" role="group" aria-label="الميدالية" tabindex="-1"></div>
+    <h3>المكتب <b id="deskname" aria-live="polite"></b></h3><div class="shelf" id="desks" role="group" aria-label="المكتب" tabindex="-1"></div>
   </div>
 </section>
 
@@ -132,6 +149,6 @@
   <a href="https://iegy.net/work-hisn.html">حصن</a><a href="https://iegy.net/work-jisr.html">جسر</a><a href="https://iegy.net/work-cassette.html">كاسيت</a><a href="https://iegy.net/work-rafiqi-android.html">رفيقي</a><a href="https://iegy.net/work-rifq.html">رِفق</a><a href="https://iegy.net/work-screenmo.html">سكرين مو</a>
   <span class="last"><a href="privacy/">سياسة الخصوصية</a><a href="https://iegy.net">iegy.net</a></span>
 </div></footer>
-<script src="assets/site.js?v=3"></script>
+<script src="assets/site.js?v=4"></script>
 </body>
 </html>

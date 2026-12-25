@@ -79,6 +79,28 @@ section .in{padding-block:88px}
 #sheet{width:100%;max-width:430px;aspect-ratio:1/1.3;padding:64px 50px;background:#FBF6E8 top/100% auto;box-shadow:0 24px 40px rgba(20,50,45,.32)}
 #sheet p{margin:0;white-space:pre-line;font-size:25px;line-height:49.5px}
 
+#desk{background:var(--teal)}
+#desk .in:first-child{padding-bottom:34px}
+#desk h2{margin-bottom:10px}#desk p{margin:0;max-width:34em;color:var(--soft)}
+.stage{position:relative;height:clamp(330px,38vw,500px);overflow:hidden;background:#3a2317 url(desk/desk_walnut.webp) center/cover;box-shadow:inset 0 16px 24px -12px rgba(0,0,0,.55),inset 0 -16px 24px -12px rgba(0,0,0,.45);--ry:32%;--cw:clamp(210px,28vw,380px);--cx:64%}
+.rail{position:absolute;inset-inline:0;top:var(--ry);height:calc(var(--cw)*.085);translate:0 -50%;background:linear-gradient(180deg,#7E5B17 0,#E9C669 22%,#F6E3A0 34%,#C08F30 62%,#6B4A10 100%);box-shadow:0 12px 14px -4px rgba(0,0,0,.5)}
+.hang{position:absolute;left:20%;top:var(--ry);width:0;height:0;transform-origin:0 0}
+.ring{position:absolute;left:20%;top:var(--ry);width:calc(var(--cw)*.17);aspect-ratio:1;border:calc(var(--cw)*.016) solid #C99A3B;border-radius:50%;translate:-50% -50%;box-shadow:inset 0 0 0 1px #7E5B17,0 0 0 1px #7E5B17}
+.ring.front{clip-path:inset(0 0 0 50%)}
+.hang img{position:absolute;top:calc(var(--cw)*-.035);left:calc(var(--cw)*-.36);width:calc(var(--cw)*.72);height:auto}
+.hang.swing{animation:swing 1.9s ease-out}
+@keyframes swing{15%{rotate:9deg}38%{rotate:-6deg}60%{rotate:3.5deg}80%{rotate:-1.5deg}}
+.cap{position:absolute;left:var(--cx);top:var(--ry);width:calc(var(--cw)*1.167);height:auto;translate:-50% -60.6%}
+.cap.in-rail{animation:slide .55s cubic-bezier(.2,.8,.3,1)}
+@keyframes slide{from{left:112%}}
+.picks h3{margin:0 0 12px;font-size:19px}.picks h3 b{font-weight:400;color:var(--gold);margin-inline-start:10px}
+#desk .picks{padding-top:36px;padding-bottom:64px}
+.shelf{display:flex;gap:12px;overflow-x:auto;padding:6px 4px 16px;margin-bottom:20px;scrollbar-color:#6E9389 transparent;scrollbar-width:thin}
+.shelf button{flex:none;height:78px;padding:6px 10px;border:2px solid transparent;border-radius:10px;background:var(--deep);display:grid;place-items:center}
+.shelf button:hover{border-color:#6E9389}.shelf button[aria-pressed=true]{border-color:var(--gold)}
+.shelf img{display:block;height:56px;width:auto}
+#charms button{height:104px;width:92px}#charms img{height:88px}
+#desks button{padding:0;width:78px;overflow:hidden}#desks img{width:100%;height:100%}
 #inside h2{margin-bottom:44px}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:48px}
 .cols h3{font:400 32px/1.4 rakkas,serif;color:var(--gold);margin:0 0 12px}
@@ -112,4 +134,5 @@ footer a{padding:8px 0}
   .last{margin-inline-start:0}
 }
 @media (max-width:480px){#sheet p{font-size:22px;line-height:44px}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.key:active,.key.down{transform:none}.bf1.flap{animation:none}}
+@media (max-width:600px){.stage{--cx:68%}.hang,.ring{left:19%}}
+@media (prefers-reduced-motion:reduce){.hang.swing,.cap.in-rail{animation:none}html{scroll-behavior:auto}.key:active,.key.down{transform:none}.bf1.flap{animation:none}}

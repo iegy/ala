@@ -22,13 +22,7 @@
 [hidden]{display:none!important}
 body{overflow-x:hidden}
 html,body{margin:0;min-height:100%;background:var(--desk);color:var(--ivory);font-family:ui,serif;font-size:19px}
-body{
-  background:
-    radial-gradient(ellipse 70% 55% at 50% 18%, rgba(246,217,160,.20), transparent 70%),
-    repeating-linear-gradient(92deg, rgba(0,0,0,.08) 0 3px, transparent 3px 11px),
-    linear-gradient(180deg,var(--desk2),var(--desk));
-  background-attachment:fixed;
-}
+body{background:radial-gradient(ellipse at 50% 0,rgba(255,220,160,.16),transparent 60%),linear-gradient(rgba(18,10,6,.25),rgba(18,10,6,.45)),#2b1b13 url(../assets/desk/desk_walnut.webp) center/cover fixed}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--lamp);outline-offset:3px}
 
@@ -48,8 +42,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 .env .addr{position:absolute;inset:auto 0 7% 0;text-align:center;color:#3a2614;z-index:2}
 .env .addr .to{font-family:ruqaa,ui,serif;font-size:clamp(28px,7vw,44px);line-height:1.2}
 .env .addr .from{font-size:17px;opacity:.75;margin-top:4px}
-.env .stamp{position:absolute;top:9%;left:6%;width:15%;aspect-ratio:.82;z-index:2;
-  background:#e9dcc0;border:3px dotted #e9dcc0;outline:1px solid rgba(0,0,0,.15);display:grid;place-items:center;color:#7a2a1a;font-family:ruqaa;font-size:clamp(14px,3.3vw,22px);transform:rotate(-4deg)}
 .seal{position:absolute;left:50%;top:45%;width:24%;aspect-ratio:1;transform:translate(-50%,-50%);z-index:4;border:0;padding:0;background:none;transition:transform .5s, opacity .5s}
 .tseal{position:relative;isolation:isolate;container-type:inline-size;
   background:var(--sc,#9a1915);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
@@ -73,7 +65,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   padding:calc(120px*var(--s)) var(--side) calc(110px*var(--s));transform:translateY(40px);opacity:0;transition:transform 1.1s cubic-bezier(.2,.7,.2,1),opacity .6s}
 #paper.in{transform:none;opacity:1}
 #paper .orn{position:absolute;inset:0 0 auto 0;width:100%;pointer-events:none}
-#paper .flower{position:absolute;top:calc(40px*var(--s));left:calc(46px*var(--s));width:calc(110px*var(--s));pointer-events:none;transform:rotate(-8deg)}
+#paper .flower{position:absolute;top:0;left:0;width:calc(180px*var(--s));pointer-events:none}
 #text{position:relative;white-space:pre-wrap;overflow-wrap:break-word;color:var(--ink)}
 #text.worn{filter:url(#worn)}
 #text.fresh{text-shadow:0 0 .6px var(--ink)}
@@ -120,7 +112,6 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div class="env" id="env" hidden>
     <div class="body"></div>
     <div class="flap"></div>
-    <div class="stamp" aria-hidden="true">✉</div>
     <div class="addr"><div class="to" id="to"></div><div class="from" id="from"></div></div>
     <button class="seal" id="seal" aria-label="افتح الجواب"></button>
     <div class="hint" id="hint">اكسر الختم عشان تفتح الجواب. شغّل الصوت.</div>
@@ -159,7 +150,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 const $ = id => document.getElementById(id);
 const INKS = {black:"#1a1714",blue:"#1e3a78",red:"#a3201c",sepia:"#5b3a1e",green:"#33502a",violet:"#4a2a6b",gold:"#b8892e",ivory:"#f1e8d2"};
 const DARK = new Set(["verdigris","night"]);
-const IMAGE_PAPERS = new Set(["oldcity","parchment","verdigris"]);
+const IMAGE_PAPERS = new Set(["oldcity","parchment","verdigris","manuscript","papyrus","kraft"]);
 const AR = {naskh:"ar_naskh",leeko:"ar_vazircode",amiri:"ar_amiri",markazi:"ar_markazi",scheherazade:"ar_scheherazade",lateef:"ar_lateef",adobe:"ar_parastoo",ruqaa:"ar_ruqaa",alkalami:"ar_alkalami",bouya:"ar_badeen",ocean:"ar_lemonada",amirhafezi:"ar_lalezar",qahiri:"ar_qahiri",reem:"ar_reem_kufi",kufam:"ar_kufam",messiri:"ar_messiri",cairo:"ar_cairo",aga:"ar_fustat",plex:"ar_plex",rakkas:"ar_rakkas",blaka:"ar_blaka",gulzar:"ar_gulzar",playpen:"ar_playpen",parastoo:"ar_parastoo",vazircode:"ar_vazircode",katibeh:"ar_katibeh",mirza:"ar_mirza",alyamama:"ar_alyamama",harmattan:"ar_harmattan",nastaliq:"ar_nastaliq",ruwudu:"ar_ruwudu",lemonada:"ar_lemonada",marhey:"ar_marhey",vibes:"ar_vibes",notokufi:"ar_notokufi",fustat:"ar_fustat",beiruti:"ar_beiruti",changa:"ar_changa",tajawal:"ar_tajawal",vazirmatn:"ar_vazirmatn",alexandria:"ar_alexandria",lalezar:"ar_lalezar",jomhuria:"ar_jomhuria",badeen:"ar_badeen",blaka_hollow:"ar_blaka_hollow"};
 const LAT = {special_elite:"lat_special_elite",courier:"lat_courier_prime",courier_bold:"lat_courier_prime_bold",cutive:"lat_cutive_mono",handjet:"lat_handjet",bodoni:"lat_bodoni",cormorant:"lat_cormorant",playfair:"lat_playfair",montserrat:"lat_montserrat",anonymous:"lat_anonymous",xanh:"lat_xanh",vt323:"lat_vt323",fell:"lat_fell",garamond:"lat_garamond",baskerville:"lat_baskerville",homemade:"lat_homemade",nothing:"lat_nothing"};
 const SIDE = {narrow:70,normal:112,wide:165};
@@ -205,7 +196,7 @@ function applyStyle(st){
   p.style.setProperty("--ink",ink);
   p.style.setProperty("--ink2",INKS[st.ink2]||INKS.red);
   const stock=IMAGE_PAPERS.has(paper)?"original":(st.stock||"original");
-  p.style.backgroundImage=`url(../assets/papers/${paper}_${stock}.webp), url(../assets/papers/${paper}_original.webp)`;
+  p.style.backgroundImage=`url(../assets/papers/${paper}_${stock}.webp?v=4), url(../assets/papers/${paper}_original.webp?v=4)`;
   p.style.backgroundColor=dark?"#1c2333":"#f1ebdd";
   const fs=(st.fontSize||34)*s;
   const ar=AR[st.fontAr]||"ar_naskh",lat=LAT[st.fontLat]||"lat_special_elite";
@@ -216,8 +207,8 @@ function applyStyle(st){
   t.style.opacity=Math.min(1,.55+.45*(st.inkStrength??1));
   t.className=st.inkStyle==="clean"?"":(st.inkStyle==="fresh"?"fresh":"worn");
   if(st.direction==="rtl"||st.direction==="ltr")t.dir=st.direction;
-  const orn=$("orn");if(st.ornament&&st.ornament!=="none"){orn.src=`../assets/ornaments/${st.ornament}${dark?"_dark":""}.webp`;orn.hidden=false}
-  const fl=$("flower");if(st.flower&&st.flower!=="none"){fl.src=`../assets/flowers/${st.flower}.webp`;fl.hidden=false}
+  const orn=$("orn");if(st.ornament&&st.ornament!=="none"){orn.src=`../assets/ornaments/${st.ornament}${dark?"_dark":""}.webp?v=4`;orn.hidden=false}
+  const fl=$("flower");if(st.flower&&st.flower!=="none"){fl.src=`../assets/flowers/${st.flower}.webp?v=4`;fl.hidden=false}
 }
 
 function delayFor(i){
@@ -292,14 +283,14 @@ function makeSeal(text,design,color,kind,mask){
   design=design||"khatam";kind=kind||"wax";text=(text||"").trim();
   const isImg=design==="image";
   const named=text&&design!=="ring";
-  const src=isImg?`../assets/seals/letters_${kind}_t.webp`:`../assets/seals/${design}_${kind}${named?"_t":""}.webp`;
+  const src=isImg?`../assets/seals/letters_${kind}_t.webp?v=4`:`../assets/seals/${design}_${kind}${named?"_t":""}.webp?v=4`;
   const d=document.createElement("div");d.className="tseal";
   d.style.setProperty("--m",`url(${src})`);d.style.setProperty("--sc",color||"#9a1915");
   const im=document.createElement("img");im.src=src;im.alt="";d.appendChild(im);
   if(named){
     const rgb=hex2rgb(color),lum=(.3*rgb[0]+.59*rgb[1]+.11*rgb[2])/255;
     const t=document.createElement("span");t.textContent=text;
-    const big=design==="letters",k={wax:.7,ink:.78,foil:.72}[kind]||.7,R=.4; // seal radius 0.4 of the box
+    const big=design==="letters",k={wax:.84,ink:.78,foil:.82}[kind]||.84,R=.4; // seal radius 0.4 of the box
     const ty=big?50:50+(isImg?.5:.38)*k*R*100,fs=(big?(text.length<=3?.6:.4):(text.length<=3?.5:.34))*k*R*100*(big?2.1:isImg?1.4:1.15);
     t.style.setProperty("--ty",ty+"%");t.style.setProperty("--tf",fs+"cqw");
     if(kind==="ink"){t.style.setProperty("--tc",`rgba(${rgb},.85)`)}
@@ -308,7 +299,7 @@ function makeSeal(text,design,color,kind,mask){
     d.appendChild(t);
   }
   if(isImg&&mask){
-    const rgb=hex2rgb(color),k={wax:.7,ink:.78,foil:.72}[kind]||.7,R=.4,er=k*R*100,side=named?.95*er:1.45*er,cy=50-(named?.3*er:0);
+    const rgb=hex2rgb(color),k={wax:.84,ink:.78,foil:.82}[kind]||.84,R=.4,er=k*R*100,side=named?.95*er:1.45*er,cy=50-(named?.3*er:0);
     const sh=mix(rgb,.6,[0,0,0]),hi=mix(rgb,.55,[255,255,255]);
     maskCanvas(mask,`rgba(${rgb},.85)`,`rgba(${sh},.6)`,`rgba(${hi},.55)`,kind).then(cv=>{
       cv.style.cssText=`position:absolute;width:${side}%;height:${side}%;left:${50-side/2}%;top:${cy-side/2}%`;d.appendChild(cv)}).catch(()=>{});

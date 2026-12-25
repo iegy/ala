@@ -49,15 +49,15 @@ $("open").onclick=()=>{
 $("close").onclick=()=>{clearInterval(lt);play("paper_fold",.7);$("opened").hidden=true;$("closed").hidden=false;$("open").focus({preventScroll:true})};
 
 /* ---- paper, ink, font ---- */
-const tex=n=>`url(assets/papers/${n}_original.webp?v=3)`;
-const PAPERS=[["مدينة قديمة","#F3CF93",tex("oldcity"),1],["رَق","#F6DFA6",tex("parchment"),1],["كريمي","#F1EBDD",tex("cream")],["مخطوطة","#F4E8CC",tex("manuscript")],["بردي","#E3CF9E",tex("papyrus")],["مسطّر","#FCFAF3","repeating-linear-gradient(180deg,transparent 0 48px,#B9CCDF 48px 49.5px)"],["بريد جوي","#EEF3F7",tex("airmail")],["ليلي","#1C2333",tex("night")]];
+const tex=n=>`url(assets/papers/${n}_original.webp?v=4)`;
+const PAPERS=[["مدينة قديمة","#F3CF93",tex("oldcity"),1],["رَق","#F6DFA6",tex("parchment"),1],["كريمي","#F1EBDD",tex("cream")],["مخطوطة","#F6E6BE",tex("manuscript"),1],["بردي","#E3CF9E",tex("papyrus"),1],["كرافت","#D3A878",tex("kraft"),1],["نحاس أخضر","#0F3B28",tex("verdigris"),1,1],["مسطّر","#FCFAF3","repeating-linear-gradient(180deg,transparent 0 48px,#B9CCDF 48px 49.5px)"],["بريد جوي","#EEF3F7",tex("airmail")],["ليلي","#1C2333",tex("night"),0,1]];
 const INKS=[["أسود","#1D1A16"],["أزرق","#1E3A78"],["أحمر","#A3201C"],["سيبيا","#5B3A1E"],["أخضر","#2C5330"]];
 const FONTS=[["نسخ","naskh"],["رقعة","ruqaa"],["أميري","amiri"],["كوفي","kufi"]];
 const pick={papers:0,inks:3,fonts:0},sheet=$("sheet");
 function paint(){
   const p=PAPERS[pick.papers],lined=p[0]==="مسطّر";
   sheet.style.backgroundColor=p[1];sheet.style.backgroundImage=p[2];sheet.style.backgroundSize=lined?"auto":p[3]?"100% 100%":"100% auto";
-  sheet.style.color=p[0]==="ليلي"?"#F1E8D2":INKS[pick.inks][1];
+  sheet.style.color=p[4]?"#F1E8D2":INKS[pick.inks][1];
   sheet.style.fontFamily=`${FONTS[pick.fonts][1]},naskh,serif`;
   for(const g in pick)[...$(g).children].forEach((b,i)=>b.setAttribute("aria-pressed",i===pick[g]));
 }
@@ -66,6 +66,25 @@ for(const [g,list] of [["papers",PAPERS],["inks",INKS],["fonts",FONTS]])list.for
   if(g==="inks"){const d=document.createElement("i");d.style.background=x[1];b.append(d)}
   b.append(x[0]);b.onclick=()=>{pick[g]=i;play("mech_1",.6);paint()};$(g).append(b)});
 paint();
+
+/* ---- the desk: capsule, charm, desk top ---- */
+const CAPS="khayamiya:خيامية|mashrabiya:مشربية|sadaf:صدف|fanoos:فانوس|kufic:كوفي مربع|lotus:لوتس فرعوني|mamluk:نحاس مملوكي|tatreez:تطريز فلاحي|sadu:سدو|zellige:زليج|piercedbrass:نحاس مخرّم|damascene:دمشقي مكفّت|tazhib:تذهيب|iznik:إزنيق|ebru:إبرو|khatam:خاتم كاري|minakari:ميناكاري|arabesque:أرابيسك|bluewhite:أزرق وأبيض|makie:ماكي-إي|meenakari:مينا هندي|azulejo:أزوليجو|jade:يشم باهت|classic:عاجي كلاسيك|leather:جلد سرج|walnut:خشب جوز|marble:رخام|rosegold:ذهب وردي|seaglass:زجاج البحر|olive:زيتوني ميداني|graphite:جرافيت|volcanic:صخر بركاني|voxel:فوكسل";
+const CHARMS="lantern:فانوس رمضان|mashallah:ما شاء الله|crescent:هلال ونجمة|misbaha:سبحة|khatam:نجمة ثمانية|mosque:قبة ومئذنة|dallah:دلّة قهوة|attar:قارورة مسك";
+const DESKS="walnut:خشب جوز|oak:خشب فاتح|zellige:زليج|rug:سجادة|marble:رخام|leather:جلد|felt:لبّاد أخضر";
+const again=(el,c)=>{el.classList.remove(c);void el.offsetWidth;el.classList.add(c)};
+const swing=()=>again($("hang"),"swing");
+function shelf(id,label,list,thumb,w,h,use){
+  const box=$(id);
+  list.split("|").forEach((x,i)=>{
+    const [k,n]=x.split(":"),b=document.createElement("button"),im=new Image(w,h);
+    b.type="button";b.title=n;b.setAttribute("aria-label",n);im.loading="lazy";im.alt="";im.src=`assets/desk/${thumb}${k}.webp`;b.append(im);
+    const on=user=>{[...box.children].forEach(c=>c.setAttribute("aria-pressed",c===b));$(label).textContent=n;use(k,user)};
+    b.onclick=()=>on(true);box.append(b);if(!i)on(false)});
+}
+shelf("caps","capname",CAPS,"t_",224,113,(k,u)=>{if(!u)return;const im=new Image();im.onload=()=>{$("cap").src=im.src;again($("cap"),"in-rail");play("carriage_slide",.6);swing()};im.src=`assets/desk/cap_${k}.webp`});
+shelf("charms","charmname",CHARMS,"charm_",420,560,(k,u)=>{if(!u)return;$("charm").src=`assets/desk/charm_${k}.webp`;swing();play("mech_2",.5)});
+shelf("desks","deskname",DESKS,"s_",120,120,(k,u)=>{if(!u)return;$("stage").style.backgroundImage=`url(assets/desk/desk_${k}.webp)`;play("mech_1",.5)});
+$("stage").onclick=swing;
 
 /* ---- direct link to the newest APK ---- */
 fetch("https://api.github.com/repos/iegy/ala/releases/latest").then(r=>r.ok?r.json():null).then(j=>{
