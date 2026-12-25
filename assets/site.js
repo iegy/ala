@@ -49,15 +49,15 @@ $("open").onclick=()=>{
 $("close").onclick=()=>{clearInterval(lt);play("paper_fold",.7);$("opened").hidden=true;$("closed").hidden=false;$("open").focus({preventScroll:true})};
 
 /* ---- paper, ink, font ---- */
-const tex=n=>`url(assets/papers/${n}_original.webp)`;
-const PAPERS=[["كريمي","#F1EBDD",tex("cream")],["مخطوطة","#F4E8CC",tex("manuscript")],["بردي","#E3CF9E",tex("papyrus")],["مسطّر","#FCFAF3","repeating-linear-gradient(180deg,transparent 0 48px,#B9CCDF 48px 49.5px)"],["بريد جوي","#EEF3F7",tex("airmail")],["ليلي","#1C2333",tex("night")]];
+const tex=n=>`url(assets/papers/${n}_original.webp?v=3)`;
+const PAPERS=[["مدينة قديمة","#F3CF93",tex("oldcity"),1],["رَق","#F6DFA6",tex("parchment"),1],["كريمي","#F1EBDD",tex("cream")],["مخطوطة","#F4E8CC",tex("manuscript")],["بردي","#E3CF9E",tex("papyrus")],["مسطّر","#FCFAF3","repeating-linear-gradient(180deg,transparent 0 48px,#B9CCDF 48px 49.5px)"],["بريد جوي","#EEF3F7",tex("airmail")],["ليلي","#1C2333",tex("night")]];
 const INKS=[["أسود","#1D1A16"],["أزرق","#1E3A78"],["أحمر","#A3201C"],["سيبيا","#5B3A1E"],["أخضر","#2C5330"]];
 const FONTS=[["نسخ","naskh"],["رقعة","ruqaa"],["أميري","amiri"],["كوفي","kufi"]];
-const pick={papers:1,inks:3,fonts:0},sheet=$("sheet");
+const pick={papers:0,inks:3,fonts:0},sheet=$("sheet");
 function paint(){
-  const p=PAPERS[pick.papers],lined=pick.papers===3;
-  sheet.style.backgroundColor=p[1];sheet.style.backgroundImage=p[2];sheet.style.backgroundSize=lined?"auto":"100% auto";
-  sheet.style.color=pick.papers===5?"#F1E8D2":INKS[pick.inks][1];
+  const p=PAPERS[pick.papers],lined=p[0]==="مسطّر";
+  sheet.style.backgroundColor=p[1];sheet.style.backgroundImage=p[2];sheet.style.backgroundSize=lined?"auto":p[3]?"100% 100%":"100% auto";
+  sheet.style.color=p[0]==="ليلي"?"#F1E8D2":INKS[pick.inks][1];
   sheet.style.fontFamily=`${FONTS[pick.fonts][1]},naskh,serif`;
   for(const g in pick)[...$(g).children].forEach((b,i)=>b.setAttribute("aria-pressed",i===pick[g]));
 }
